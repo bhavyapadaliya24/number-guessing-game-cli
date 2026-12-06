@@ -50,13 +50,22 @@ while True:
 
         tries += 1
 
+        difference = abs(user_num - num)
+        if difference <= 2:
+            message = "You're very close!"
+        elif difference <= 5:
+            message = "You're close!"
+        else:
+            message = "You're far from the number."
+
         if user_num == num:
             print(f"\nYou guessed the number {num} in {tries} tries.")
             break
         elif user_num > num:
             print("The number is smaller. Remaining tries:", max_tries - tries)
         else:
-            print("The number is bigger. Remaining tries:", max_tries - tries)
+            print(f"The number is bigger. Remaining tries: {max_tries - tries}")
+        print(message)
 
     if tries == max_tries and user_num != num:
         print("\nGame Over! You've used all your attempts.")
