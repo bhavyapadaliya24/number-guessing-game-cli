@@ -4,6 +4,8 @@ from random import randint
 print("Welcome to the Number Guessing Game!")
 print("Good luck!")
 
+high_score = 0
+
 while True:
 
     while True:
@@ -17,12 +19,15 @@ while True:
         if difficulty == "1":
             end_range = 10
             max_tries = 5
+            score = 10
         elif difficulty == "2":
             end_range = 50
             max_tries = 7
+            score = 20
         elif difficulty == "3":
             end_range = 100
             max_tries = 10
+            score = 30
         else:
             print("Invalid choice! Please select a valid difficulty level.")
             continue
@@ -60,16 +65,31 @@ while True:
 
         if user_num == num:
             print(f"\nYou guessed the number {num} in {tries} tries.")
+           
             break
+
+        
         elif user_num > num:
+            score = max(0, score - 2)
             print("The number is smaller. Remaining tries:", max_tries - tries)
         else:
+            score = max(0, score - 2)
             print(f"The number is bigger. Remaining tries: {max_tries - tries}")
+            
         print(message)
 
     if tries == max_tries and user_num != num:
         print("\nGame Over! You've used all your attempts.")
         print(f"The correct number was {num}.")
+
+    print(f"Your score: {score}")
+
+    if high_score < score:
+        high_score = score
+        print("Congratulations! You've set a new high score!")
+
+    print(f"Current High Score: {high_score}")
+
 
     while True:
         play_again = input("\nDo you want to play again? (yes/no): ").strip().lower()
