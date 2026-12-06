@@ -4,7 +4,13 @@ from random import randint
 print("Welcome to the Number Guessing Game!")
 print("Good luck!")
 
-high_score = 0
+try:
+    with open("high_score.txt", "r") as file:
+        high_score = int(file.read())
+
+except (FileNotFoundError, ValueError):
+    high_score = 0
+
 
 while True:
 
@@ -87,6 +93,9 @@ while True:
     if high_score < score:
         high_score = score
         print("Congratulations! You've set a new high score!")
+
+        with open("high_score.txt", "w") as file:
+            file.write(str(high_score))
 
     print(f"Current High Score: {high_score}")
 
